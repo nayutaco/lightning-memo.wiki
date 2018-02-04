@@ -53,6 +53,8 @@ rpcpassword=bitcoinpassword
 
 ### ログレベル指定
 
+- `debug, info, unusual, broken`
+
 ```bash
 ./lightningd/lightningd --network=testnet --log-level=debug
 ```
@@ -79,7 +81,6 @@ rpcpassword=bitcoinpassword
 ```
 
 - `listpeers`
-  - 現在接続している相手が見える
 
 ```bash
 ./cli/lightning-cli listpeers | jq
@@ -100,7 +101,7 @@ rpcpassword=bitcoinpassword
 ### 入金
 
 - walletにbalanceがない場合は、`lightning-cli`でアドレスを取得し、faucetなどから入金してもらう
-  - 私は[ここ](https://testnet.manu.backend.hamburg/faucet)をよく使っている
+  - 私は[このfaucet](https://testnet.manu.backend.hamburg/faucet)をよく使っている
 
 ```bash
 ./cli/lightning-cli newaddr
@@ -109,14 +110,13 @@ rpcpassword=bitcoinpassword
 - 送金したら、`listfunds`に現れるまでしばらく待つ
   - コマンドを何度も実行するのが面倒だったら、`watch -n 30 ./cli/lightning-cli listfunds`などとしておくとよいだろう
 
-### 接続
-
 ```
 ./cli/lightning-cli listfunds
 ```
 
-- 相手ノードと接続する
-  - `<port>`は、相手が9735以外の場合に指定する
+### 相手ノードへの接続
+
+- `<port>`は、相手が9735以外の場合に指定する
 
 ```
 ./cli/lightning-cli connect <node_id> <ip> [<port>]
