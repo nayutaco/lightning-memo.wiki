@@ -6,6 +6,13 @@
 
 - 2018/02/04
 
+# update application
+
+```bash
+git pull
+make
+```
+
 # 設定
 
 ## lightningd
@@ -38,15 +45,165 @@ rpcpassword=bitcoinpassword
 
 ## lightningd
 
-- 基本
+### 基本
 
 ```bash
 ./lightningd/lightningd --network=testnet
 ```
 
-- ログレベル指定
+### ログレベル指定
 
 ```bash
 ./lightningd/lightningd --network=testnet --log-level=debug
 ```
 
+### announcementするIPアドレス指定
+
+- 指定しない場合に`node_announcement`のIPアドレスが未指定になるかどうかは未確認
+  - `getinfo`に出てこないので、たぶん未指定になるだろう
+
+```bash
+./lightningd/lightningd --network=testnet --ipaddr <IP address>
+```
+
+## lightning-cli
+
+- 出力を見やすくするために`jq`しているが、なくてもよい
+
+### 状態確認
+
+- `getinfo`
+
+```bash
+./cli/lightning-cli getinfo | jq
+```
+
+- `listpeers`
+  - 現在接続している相手が見える
+
+```bash
+./cli/lightning-cli listpeers | jq
+```
+
+- `listchannels`
+
+```bash
+./cli/lightning-cli listchannels | jq
+```
+
+- `listnodes`
+
+```bash
+./cli/lightning-cli listnodes | jq
+```
+
+### 入金
+
+- walletにbalanceがない場合は、`lightning-cli`でアドレスを取得し、faucetなどから入金してもらう
+  - 私は[ここ](https://testnet.manu.backend.hamburg/faucet)をよく使っている
+
+```bash
+./cli/lightning-cli newaddr
+```
+
+- 送金したら、`listfunds`に現れるまでしばらく待つ
+  - コマンドを何度も実行するのが面倒だったら、`watch -n 30 ./cli/lightning-cli listfunds`などとしておくとよいだろう
+
+```
+./cli/lightning-cli listfunds
+```
+
+- fundリストに出てきたら、チャネルを開設したいノードと接続する
+  - 接続自体は、チャネル開設とは別にできるはず
+  - <port>は、9735以外の場合に指定する
+
+```
+./cli/lightning-cli connect <node_id> <ip> [<port>]
+```
+
+- connect要求したら、相手がpeerリストに現れるのを待つ
+  - 表示されるまでに時間がかかることがある(announcementが多いため？)
+
+```
+./cli/lightning-cli listpeers | jq
+```
+
+- 編集中...
+
+# lightning-cli help
+
+```
+./cli/lightning-cli help
+command=dev-blockheight
+description=Show current block height
+command=dev-setfees
+description=Set feerate in satoshi-per-kw for {immediate}, {normal} and {slow} (each is optional, when set, separate by spaces) and show the value of those three feerates
+command=listnodes
+description=Show all nodes in our local network view
+command=getroute
+description=Show route to {id} for {msatoshi}, using {riskfactor} and optional {cltv} (default 9)
+command=listchannels
+description=Show all known channels
+command=invoice
+description=Create an invoice for {msatoshi} with {label} and {description} with optional {expiry} seconds (default 1 hour)
+command=listinvoice
+description=(DEPRECATED) Show invoice {label} (or all, if no {label}))
+command=listinvoices
+description=Show invoice {label} (or all, if no {label})
+command=delinvoice
+description=Delete unpaid invoice {label} with {status}
+command=waitanyinvoice
+description=Wait for the next invoice to be paid, after {lastpay_index} (if supplied)
+command=waitinvoice
+description=Wait for an incoming payment matching the invoice with {label}
+command=decodepay
+description=Decode {bolt11}, using {description} if necessary
+command=help
+description=List available commands, or give verbose help on one command.
+command=stop
+description=Shut down the lightningd process
+command=getlog
+description=Show logs, with optional log {level} (info|unusual|debug|io)
+command=dev-rhash
+description=Show SHA256 of {secret}
+command=dev-crash
+description=Crash lightningd by calling fatal()
+command=getinfo
+description=Show information about this node
+command=listconfigs
+description=List all configuration options, or with [config], just that one.
+command=sendpay
+description=Send along {route} in return for preimage of {rhash}
+command=pay
+description=Send payment specified by {bolt11} with optional {msatoshi} (if and only if {bolt11} does not have amount), {description} (required if {bolt11} uses description hash) and {riskfactor} (default 1.0)
+command=listpayments
+description=Show outgoing payments
+command=connect
+description=Connect to {id} at {host} (which can end in ':port' if not default)
+command=listpeers
+description=Show current peers, if {level} is set, include {log}s
+command=fundchannel
+description=Fund channel with {id} using {satoshi} satoshis
+command=close
+description=Close the channel with peer {id}
+command=dev-sign-last-tx
+description=Sign and show the last commitment transaction with peer {id}
+command=dev-fail
+description=Fail with peer {id}
+command=dev-reenable-commit
+description=Re-enable the commit timer on peer {id}
+command=dev-ping
+description=Send {peerid} a ping of length {len} asking for {pongbytes}
+command=dev-memdump
+description=Show memory objects currently in use
+command=dev-memleak
+description=Show unreferenced memory objects
+command=withdraw
+description=Send to {destination} address {satoshi} (or 'all') amount via Bitcoin transaction
+command=newaddr
+description=Get a new address to fund a channel
+command=listfunds
+description=Show funds available for opening channels
+command=dev-rescan-outputs
+description=Synchronize the state of our funds with bitcoind
+```
