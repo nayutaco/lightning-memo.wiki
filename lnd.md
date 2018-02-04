@@ -115,6 +115,32 @@ lncli listpeers
 - ` listchannels`
   - 
 
+### 入金
+
+- walletにbalanceがない場合は、`lncli`でアドレスを取得し、faucetなどから入金してもらう
+  - 私は[ここ](https://testnet.manu.backend.hamburg/faucet)をよく使っている
+
+```bash
+lncli newaddress np2wkh
+```
+
+- balanceの確認
+
+```bash
+lncli walletbalance
+```
+
+### invoiceの作成
+
+- Lightning Networkで送金してもらうために、まずinvoiceを作る
+  - `--amt`の単位はsatoshi
+  - 成功すると `"pay_req"`に`ln`で始まる文字列が返ってくる。
+    - `ucoincli -t -r <invoice文字列> 0` などとすると、デコードだけする
+
+```bash
+lncli addinvoice --amt 100
+```
+
 ### lncli --help
 
 ```
