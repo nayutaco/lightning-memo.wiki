@@ -7,6 +7,14 @@
 - 2018/02/04
   - `--no-macaroons`は`lnd`だけに書いておけばよくなった？
 
+# update application
+
+```bash
+cd $GOPATH/src/github.com/lightningnetwork/lnd
+git pull && glide install
+go install . ./cmd/...
+```
+
 # 設定
 
 ## ~/.lnd/lnd.conf
