@@ -109,13 +109,14 @@ rpcpassword=bitcoinpassword
 - 送金したら、`listfunds`に現れるまでしばらく待つ
   - コマンドを何度も実行するのが面倒だったら、`watch -n 30 ./cli/lightning-cli listfunds`などとしておくとよいだろう
 
+### 接続
+
 ```
 ./cli/lightning-cli listfunds
 ```
 
-- fundリストに出てきたら、チャネルを開設したいノードと接続する
-  - 接続自体は、チャネル開設とは別にできるはず
-  - <port>は、9735以外の場合に指定する
+- 相手ノードと接続する
+  - `<port>`は、相手が9735以外の場合に指定する
 
 ```
 ./cli/lightning-cli connect <node_id> <ip> [<port>]
