@@ -1,6 +1,6 @@
 # site
 
-- [https://github.com/lightningnetwork/lnd](lightningnetwork/lnd)
+- [lightningnetwork/lnd](https://github.com/lightningnetwork/lnd)
 
 # 更新履歴
 
