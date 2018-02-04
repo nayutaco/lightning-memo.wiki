@@ -1,11 +1,11 @@
-# lnd memo
+# 更新履歴
 
 - 2018/02/04
   - `--no-macaroons`は`lnd`だけに書いておけばよくなった？
 
-## 設定
+# 設定
 
-### ~/.lnd/lnd.conf
+## ~/.lnd/lnd.conf
 
 - [サンプル](https://github.com/lightningnetwork/lnd/blob/master/sample-lnd.conf)
 - 私が使っている設定
@@ -25,7 +25,7 @@ bitcoin.node=btcd
 
 - [`nobootstrap=1`](https://github.com/lightningnetwork/lnd/blob/3036fc01817eedd1821c2945e04c0e79b69a8453/sample-lnd.conf#L96-L99) すると、自動的に他のノードを検索しにいかなくなるかもしれない
 
-### ~/.btcd/btcd.conf
+## ~/.btcd/btcd.conf
 
 - 私が使っている設定
 
@@ -36,7 +36,7 @@ rpcuser=nayuta
 rpcpass=nayuta
 ```
 
-### ~/.btcctl/btcctl.conf
+## ~/.btcctl/btcctl.conf
 
 - 私が使っている設定
   - rpcuserなどはbtcd.confにあわせる
@@ -46,13 +46,13 @@ rpcuser=nayuta
 rpcpass=nayuta
 ```
 
-### ~/.lncli/lncli.conf
+## ~/.lncli/lncli.conf
 
 - そういう設定ファイルは、ありそうで、無い
 
-## 起動
+# 起動
 
-### btcd
+## btcd
 
 - 起動直後はブロックの読み込みに時間がかかっているので、`btcctl`は応答できないかもしれない。待つ。
 
@@ -61,7 +61,7 @@ btcd > /dev/null 2>&1 &
 btcctl --testnet getblockcount
 ```
 
-### lnd
+## lnd
 
 - 基本
   - `lnd.conf`の内容が使われるので、よく使うものはそちらに書いた方が楽。
@@ -85,9 +85,9 @@ lnd --debuglevel=warn
 lnd --externalip=<IP address>
 ```
 
-### lncli
+## lncli
 
-#### create / unlock
+### create / unlock
 
 - 新規の場合は `create`
   - `~/.lnd/data` がデフォルトのデータディレクトリなので、新規にしたい場合はこれを削除するとよい
@@ -102,7 +102,7 @@ lncli create
 lncli unlock
 ```
 
-### 状態確認
+## 状態確認
 
 - `getinfo`
   - lndの状態が分からなくなったら、取りあえずやっておこう
@@ -121,7 +121,7 @@ lncli listpeers
 - ` listchannels`
   - 
 
-### 入金
+## 入金
 
 - walletにbalanceがない場合は、`lncli`でアドレスを取得し、faucetなどから入金してもらう
   - 私は[ここ](https://testnet.manu.backend.hamburg/faucet)をよく使っている
@@ -136,7 +136,7 @@ lncli newaddress np2wkh
 lncli walletbalance
 ```
 
-### invoiceの作成
+## invoiceの作成
 
 - Lightning Networkで送金してもらうために、まずinvoiceを作る
   - `--amt`の単位はsatoshi
@@ -147,7 +147,7 @@ lncli walletbalance
 lncli addinvoice --amt 100
 ```
 
-### lncli --help
+# lncli --help
 
 ```
 $ lncli --help
