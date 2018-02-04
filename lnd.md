@@ -28,6 +28,8 @@ bitcoin.node=btcd
 ```
 
 - [`nobootstrap=1`](https://github.com/lightningnetwork/lnd/blob/3036fc01817eedd1821c2945e04c0e79b69a8453/sample-lnd.conf#L96-L99) すると、自動的に他のノードを検索しにいかなくなるかもしれない
+  - `lncli listpeers` で何も出てこないので、そうなのだろう
+  - `lnd`がどうやってpeerを見つけているのかはわかっていない。mDNSか？
 
 ## ~/.btcd/btcd.conf
 
