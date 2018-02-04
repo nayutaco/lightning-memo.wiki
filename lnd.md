@@ -120,21 +120,18 @@ lncli unlock
 ### 状態確認
 
 - `getinfo`
-  - lndの状態が分からなくなったら、取りあえずやっておこう
 
 ```bash
 lncli getinfo
 ```
 
 - `listpeers`
-  - 現在接続している相手が見える
 
 ```bash
 lncli listpeers
 ```
 
 - ` listchannels`
-  - 現在アクティブなチャネルが見える
 
 ```bash
 lncli listchannels
@@ -143,7 +140,7 @@ lncli listchannels
 ### 入金
 
 - walletにbalanceがない場合は、`lncli`でアドレスを取得し、faucetなどから入金してもらう
-  - 私は[ここ](https://testnet.manu.backend.hamburg/faucet)をよく使っている
+  - 私は[このfaucet](https://testnet.manu.backend.hamburg/faucet)をよく使っている
 
 ```bash
 lncli newaddress np2wkh
@@ -153,6 +150,14 @@ lncli newaddress np2wkh
 
 ```bash
 lncli walletbalance
+```
+
+### 相手ノードへの接続(未確認)([参考](http://dev.lightning.community/tutorial/01-lncli/index.html))
+
+- `<port>`は9735以外の場合に指定する
+
+```bash
+lncli connect <node_id>@<IP address>[:<port>]
 ```
 
 ### invoiceの作成
