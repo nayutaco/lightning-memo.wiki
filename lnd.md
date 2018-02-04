@@ -153,6 +153,15 @@ lncli walletbalance
 lncli addinvoice --amt 100
 ```
 
+## invoiceを使用した送金
+
+- ここでいうinvoiceは、BOLT11形式を指す。
+  - testnetの場合、 `lntb`で始まる。
+
+```bash
+lncli payinvoice <invoice>
+```
+
 # lncli --help
 
 ```
