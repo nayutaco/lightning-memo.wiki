@@ -77,23 +77,24 @@ btcctl --testnet getblockcount
 
 ## lnd
 
-- 基本
-  - `lnd.conf`の内容が使われるので、よく使うものはそちらに書いた方が楽。
+### 基本
+
+- `lnd.conf`の内容が使われるので、よく使うものはそちらに書いた方が楽。
 
 ```bash
 lnd
 ```
 
-- デバッグログを指定したい (`trace, debug, info, warn, error, critical`)
+### ログレベル指定
+  - `trace, debug, info, warn, error, critical`
 
 ```bash
 lnd --debuglevel=warn
 ```
 
-- IPアドレスをannouncementしたい場合
-  - おそらくこれを設定しない場合は、`node_announcement`にIPアドレスを入れなくなって、相手から接続しに来なくなる
-  - 本当にそうなのか確認したことはないが、たぶんそうなんじゃなかろうか、という程度
-    - `ptarmigan` では、「チャネル確立済み相手の`node_announcementを持っている`」「その`node_announcement`にIPv4アドレスが載っている」の場合、`ucoind`の起動時や未接続時に自動的に接続しにいく
+### announcementするIPアドレス指定
+
+- 指定しない場合に`node_announcement`のIPアドレスが未指定になるかどうかは未確認
 
 ```bash
 lnd --externalip=<IP address>
@@ -116,7 +117,7 @@ lncli create
 lncli unlock
 ```
 
-## 状態確認
+### 状態確認
 
 - `getinfo`
   - lndの状態が分からなくなったら、取りあえずやっておこう
@@ -126,16 +127,20 @@ lncli getinfo
 ```
 
 - `listpeers`
-  - 接続している相手が見える
+  - 現在接続している相手が見える
 
 ```bash
 lncli listpeers
 ```
 
 - ` listchannels`
-  - 
+  - 現在アクティブなチャネルが見える
 
-## 入金
+```bash
+lncli listchannels
+```
+
+### 入金
 
 - walletにbalanceがない場合は、`lncli`でアドレスを取得し、faucetなどから入金してもらう
   - 私は[ここ](https://testnet.manu.backend.hamburg/faucet)をよく使っている
@@ -150,7 +155,7 @@ lncli newaddress np2wkh
 lncli walletbalance
 ```
 
-## invoiceの作成
+### invoiceの作成
 
 - Lightning Networkで送金してもらうために、まずinvoiceを作る
   - `--amt`の単位はsatoshi
@@ -188,7 +193,7 @@ mal7x3xcpfwhnf3
 
 - ptarmiganでも`ucoincli -t -r <invoice> 0` とすると、デコードだけする
 
-## invoiceを使用した送金
+### invoiceを使用した送金
 
 - ここでいうinvoiceは、BOLT11形式を指す。
   - testnetの場合、`lntb`で始まる。
