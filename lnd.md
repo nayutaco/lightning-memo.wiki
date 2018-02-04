@@ -147,16 +147,43 @@ lncli walletbalance
 - Lightning Networkで送金してもらうために、まずinvoiceを作る
   - `--amt`の単位はsatoshi
   - 成功すると `"pay_req"`に`ln`で始まる文字列が返ってくる。
-    - `ucoincli -t -r <invoice文字列> 0` などとすると、デコードだけする
 
 ```bash
 lncli addinvoice --amt 100
 ```
 
+## invoiceのデコード
+
+```bash
+lncli decodepayreq <invoice>
+```
+
+デコード例
+
+```text
+$ lncli decodepayreq lntb17u1pd8dmetpp5hjewt9hzeywgzj3q6373ncsv
+zc8reqckl76zfzku7tmu7w5d4wzsdpzxysy2umswfjhxum0yppk76twypgxzmnwvypfqvr3cegc6qkck
+9h58yrt56yrfynexpaqhtwujc6s3v5el3g7yrgsy9anxldskmqwwetw32teql70u8tvgc47rkelvtjgz
+mal7x3xcpfwhnf3
+{
+    "destination": "035b55e3e08538afeef6ff9804e3830293eec1c4a6a9570f1e96a478dad1c86fed",
+    "payment_hash": "bcb2e596e2c91c814a20d47d19e20c160e3c8316ffb4248adcf2f7cf3a8dab85",
+    "num_satoshis": "1700",
+    "timestamp": "1517743915",
+    "expiry": "3600",
+    "description": "1 Espresso Coin Panna",
+    "description_hash": "",
+    "fallback_addr": "",
+    "cltv_expiry": "9"
+}
+```
+
+- ptarmiganでも`ucoincli -t -r <invoice> 0` とすると、デコードだけする
+
 ## invoiceを使用した送金
 
 - ここでいうinvoiceは、BOLT11形式を指す。
-  - testnetの場合、 `lntb`で始まる。
+  - testnetの場合、`lntb`で始まる。
 
 ```bash
 lncli payinvoice <invoice>
