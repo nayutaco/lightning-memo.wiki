@@ -36,27 +36,30 @@ rpcuser=nayuta
 rpcpass=nayuta
 ```
 
-## ~/.btcctl/btcctl.conf
+### ~/.btcctl/btcctl.conf
 
 - 私が使っている設定
+  - rpcuserなどはbtcd.confにあわせる
 
 ```text
 rpcuser=nayuta
 rpcpass=nayuta
 ```
 
-- rpcuserなどはbtcd.confにあわせる
+### ~/.lncli/lncli.conf
+
+- そういう設定ファイルは、ありそうで、無い
 
 ## 起動
 
 ### btcd
 
+- 起動直後はブロックの読み込みに時間がかかっているので、`btcctl`は応答できないかもしれない。待つ。
+
 ```bash
 btcd > /dev/null 2>&1 &
 btcctl --testnet getblockcount
 ```
-
-- 起動直後はブロックの読み込みに時間がかかっているので、`btcctl`は応答できないかもしれない。待つ。
 
 ### lnd
 
@@ -74,6 +77,9 @@ lnd --debuglevel=warn
 ```
 
 - IPアドレスをannouncementしたい場合
+  - おそらくこれを設定しない場合は、`node_announcement`にIPアドレスを入れなくなって、相手から接続しに来なくなる
+  - 本当にそうなのか確認したことはないが、たぶんそうなんじゃなかろうか、という程度
+    - `ptarmigan` では、「チャネル確立済み相手の`node_announcementを持っている`」「その`node_announcement`にIPv4アドレスが載っている」の場合、`ucoind`の起動時や未接続時に自動的に接続しにいく
 
 ```bash
 lnd --externalip=<IP address>
