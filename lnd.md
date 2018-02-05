@@ -267,3 +267,28 @@ GLOBAL OPTIONS:
    --help, -h               show help
    --version, -v            print the version
 ```
+
+# デバッグ
+
+## log
+
+- `~/.lnd/logs/` にある
+- ある程度のサイズになるとgzで固められるようだが、3ファイルくらいしか残っていないようである
+
+### 見方
+
+- `lnd`が切断したときの例
+
+```
+2018-02-05 14:12:59.604 [TRC] PEER: Disconnecting 52.243.46.154:55248, reason: didn't receive ChannelReestablish before deadline
+2018-02-05 14:12:59.604 [INF] PEER: unable to read message from 52.243.46.154:55248: read tcp 10.0.0.5:9735->52.243.46.154:55248: use of closed network connection
+2018-02-05 14:12:59.604 [TRC] PEER: writeHandler for peer 52.243.46.154:55248 done
+2018-02-05 14:12:59.604 [TRC] PEER: readHandler for peer 52.243.46.154:55248 done
+2018-02-05 14:12:59.604 [DBG] SRVR: Peer 52.243.46.154:55248 has been disconnected
+2018-02-05 14:12:59.604 [TRC] PEER: Update stream for gossiper exited
+2018-02-05 14:12:59.604 [DBG] FNDG: Cancelling all reservations for peer 0361949de95991cc68bb82bd968a1bac411830590478e1a00d1907a351211f93b2
+2018-02-05 14:12:59.604 [DBG] FNDG: No active reservations for node: 0361949de95991cc68bb82bd968a1bac411830590478e1a00d1907a351211f93b2
+2018-02-05 14:12:59.604 [INF] HSWC: Removing channel link with ChannelID(fc48ddb367b541a1358506f76dd3c2478f3ced335ee5653c0e64af909fcacb2c)
+2018-02-05 14:12:59.604 [INF] HSWC: ChannelLink(2ccbca9f90af640e3c65e55e33ed3c8f47c2d36df7068535a141b567b3dd48fc:0) is stopping
+2018-02-05 14:12:59.604 [DBG] SRVR: removing peer 52.243.46.154:55248
+```
