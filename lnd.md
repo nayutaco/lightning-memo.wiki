@@ -147,17 +147,35 @@ lncli newaddress np2wkh
 ```
 
 - balanceの確認
+  - `--witness_only=true`を付けてamountが出てくるようにならないと、`lnd`から送金できない。
 
 ```bash
-lncli walletbalance
+lncli walletbalance --witness_only=true
 ```
 
-### 相手ノードへの接続(未確認)([参考](http://dev.lightning.community/tutorial/01-lncli/index.html))
+### 相手ノードへの接続([参考](http://dev.lightning.community/tutorial/01-lncli/index.html))
 
 - `<port>`は9735以外の場合に指定する
+- `lnd`は自動的にpeerを見つけて接続しに行くようだから、`listpeers`で接続されるのを待った方が良いのかもしれない。
 
 ```bash
 lncli connect <node_id>@<IP address>[:<port>]
+```
+
+### チャネル開設
+
+- `--local_amt`の単位はsatoshis
+
+```bash
+lncli openchannel --node_key=<node_id> --local_amt <amt_satoshi>
+```
+
+### チャネル開設状態
+
+- 状態の調べ方がよくわからないが、開設できれば`listchannels`に出てくる。
+
+```bash
+lncli listchannels
 ```
 
 ### invoiceの作成
