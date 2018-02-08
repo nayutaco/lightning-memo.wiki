@@ -129,7 +129,18 @@ rpcpassword=bitcoinpassword
 ./cli/lightning-cli listpeers | jq
 ```
 
-- 編集中...
+- connectが成功したら、`fundchannel`でチャネル開設開始
+  - `amount`の単位はsatoshi
+
+```
+./cli/lightning-cli fundchannel <node_id> <amount>
+```
+
+- fundchannel要求したら、stateが`CHANNELD_AWAITING_LOCKIN`から`CHANNELD_NORMAL`に変化するまで待つ
+
+```
+./cli/lightning-cli listpeers | jq
+```
 
 # lightning-cli help
 
