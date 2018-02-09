@@ -147,7 +147,7 @@ lncli newaddress np2wkh
 ```
 
 - balanceの確認
-  - `--witness_only=true`を付けてamountが出てくるようにならないと、`lnd`から送金できない。
+  - `--witness_only=true`を付けて`confirmed_balance`に値が出てこないと、`lnd`から送金できない。
 
 ```bash
 lncli walletbalance --witness_only=true
