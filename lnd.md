@@ -5,6 +5,7 @@
 # 更新履歴
 
 - 2018/02/10 : やはり`lncli`に`--no-macaroons`は必要なのか？
+  - 悩みたくないので、 `.bashrc` に `alias lncli='lncli --no-macaroons'`などとしておくのがよいだろう
 - 2018/02/04 : `--no-macaroons`は`lnd`だけに書いておけばよくなった？
 
 # update application
