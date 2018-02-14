@@ -2,11 +2,6 @@
 
 - [lightningnetwork/lnd](https://github.com/lightningnetwork/lnd)
 
-# 注意
-
-- `lncli`に`--no-macaroons`をしている前提
-  - 悩みたくないので、 `.bashrc` に `alias lncli='lncli --no-macaroons'`などとしておくのがよいだろう
-
 # update application
 
 ```bash
@@ -101,6 +96,8 @@ lnd --externalip=<IP address>
 ```
 
 ## lncli --no-macaroons
+
+- 面倒であれば、`.bashrc` に `alias lncli='lncli --no-macaroons'`などとしておくのがよいだろう
 
 ### create / unlock
 
