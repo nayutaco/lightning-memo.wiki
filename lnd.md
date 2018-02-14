@@ -1,3 +1,33 @@
+# toc
+
+  * [site](#site)
+  * [update application](#update-application)
+  * [設定](#設定)
+    * [~/.lnd/lnd.conf](#lndlndconf)
+    * [~/.btcd/btcd.conf](#btcdbtcdconf)
+    * [~/.btcctl/btcctl.conf](#btcctlbtcctlconf)
+    * [~/.lncli/lncli.conf](#lnclilncliconf)
+  * [起動](#起動)
+    * [btcd](#btcd)
+    * [lnd](#lnd)
+      * [基本](#基本)
+      * [ログレベル指定](#ログレベル指定)
+      * [announcementするIPアドレス指定](#announcementするipアドレス指定)
+    * [lncli --no-macaroons](#lncli---no-macaroons)
+      * [create / unlock](#create--unlock)
+      * [状態確認](#状態確認)
+      * [入金](#入金)
+      * [相手ノードへの接続](#相手ノードへの接続参考)
+      * [チャネル開設](#チャネル開設)
+      * [チャネル開設状態](#チャネル開設状態)
+      * [invoiceの作成](#invoiceの作成)
+    * [invoiceのデコード](#invoiceのデコード)
+      * [invoiceを使用した送金](#invoiceを使用した送金)
+  * [lncli --help](#lncli---help)
+  * [デバッグ](#デバッグ)
+    * [log](#log)
+      * [見方](#見方)
+
 # site
 
 - [lightningnetwork/lnd](https://github.com/lightningnetwork/lnd)
@@ -150,8 +180,9 @@ lncli --no-macaroons newaddress np2wkh
 lncli --no-macaroons walletbalance --witness_only=true
 ```
 
-### 相手ノードへの接続([参考](http://dev.lightning.community/tutorial/01-lncli/index.html))
+### 相手ノードへの接続
 
+- [参考](http://dev.lightning.community/tutorial/01-lncli/index.html)
 - `<port>`は9735以外の場合に指定する
 - `lnd`は自動的にpeerを見つけて接続しに行くようだから、`listpeers`で接続されるのを待った方が良いのかもしれない。
 
