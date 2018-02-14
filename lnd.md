@@ -2,9 +2,9 @@
 
 - [lightningnetwork/lnd](https://github.com/lightningnetwork/lnd)
 
-# 更新履歴
+# 注意
 
-- 2018/02/10 : やはり`lncli`に`--no-macaroons`は必要な感じがしている
+- `lncli`に`--no-macaroons`をしている前提
   - 悩みたくないので、 `.bashrc` に `alias lncli='lncli --no-macaroons'`などとしておくのがよいだろう
 
 # update application
@@ -35,9 +35,9 @@ bitcoin.testnet=1
 bitcoin.node=btcd
 ```
 
-- [`nobootstrap=1`](https://github.com/lightningnetwork/lnd/blob/3036fc01817eedd1821c2945e04c0e79b69a8453/sample-lnd.conf#L96-L99) すると、自動的に他のノードを検索しにいかなくなるかもしれない
+- [`nobootstrap=1`](https://github.com/lightningnetwork/lnd/blob/3036fc01817eedd1821c2945e04c0e79b69a8453/sample-lnd.conf#L96-L99) すると、自動的に他のノードを検索しにいかなくなる
   - `lncli listpeers` で何も出てこないので、そうなのだろう
-  - `lnd`がどうやってpeerを見つけているのかはわかっていない。mDNSか？
+  - `lnd`がどうやってノードを見つけているのかはわかっていない。mDNSか？
 
 ## ~/.btcd/btcd.conf
 
@@ -100,7 +100,7 @@ lnd --debuglevel=warn
 lnd --externalip=<IP address>
 ```
 
-## lncli
+## lncli --no-macaroons
 
 ### create / unlock
 
@@ -108,13 +108,13 @@ lnd --externalip=<IP address>
   - `~/.lnd/data` がデフォルトのデータディレクトリなので、新規にしたい場合はこれを削除するとよい
 
 ```bash
-lncli create
+lncli --no-macaroons create
 ```
 
 - 新規でない場合は `unlock`
 
 ```bash
-lncli unlock
+lncli --no-macaroons unlock
 ```
 
 ### 状態確認
@@ -122,19 +122,19 @@ lncli unlock
 - `getinfo`
 
 ```bash
-lncli getinfo
+lncli --no-macaroons getinfo
 ```
 
 - `listpeers`
 
 ```bash
-lncli listpeers
+lncli --no-macaroons listpeers
 ```
 
 - ` listchannels`
 
 ```bash
-lncli listchannels
+lncli --no-macaroons listchannels
 ```
 
 ### 入金
@@ -143,14 +143,14 @@ lncli listchannels
   - 私は[このfaucet](https://testnet.manu.backend.hamburg/faucet)をよく使っている
 
 ```bash
-lncli newaddress np2wkh
+lncli --no-macaroons newaddress np2wkh
 ```
 
 - balanceの確認
   - `--witness_only=true`を付けて`confirmed_balance`に値が出てこないと、`lnd`から送金できない。
 
 ```bash
-lncli walletbalance --witness_only=true
+lncli --no-macaroons walletbalance --witness_only=true
 ```
 
 ### 相手ノードへの接続([参考](http://dev.lightning.community/tutorial/01-lncli/index.html))
@@ -159,7 +159,7 @@ lncli walletbalance --witness_only=true
 - `lnd`は自動的にpeerを見つけて接続しに行くようだから、`listpeers`で接続されるのを待った方が良いのかもしれない。
 
 ```bash
-lncli connect <node_id>@<IP address>[:<port>]
+lncli --no-macaroons connect <node_id>@<IP address>[:<port>]
 ```
 
 ### チャネル開設
@@ -167,7 +167,7 @@ lncli connect <node_id>@<IP address>[:<port>]
 - `--local_amt`の単位はsatoshis
 
 ```bash
-lncli openchannel --node_key=<node_id> --local_amt <amt_satoshi>
+lncli --no-macaroons openchannel --node_key=<node_id> --local_amt <amt_satoshi>
 ```
 
 ### チャネル開設状態
@@ -175,7 +175,7 @@ lncli openchannel --node_key=<node_id> --local_amt <amt_satoshi>
 - 状態の調べ方がよくわからないが、開設できれば`listchannels`に出てくる。
 
 ```bash
-lncli listchannels
+lncli --no-macaroons listchannels
 ```
 
 ### invoiceの作成
@@ -185,19 +185,19 @@ lncli listchannels
   - 成功すると `"pay_req"`に`ln`で始まる文字列が返ってくる。
 
 ```bash
-lncli addinvoice --amt 100
+lncli --no-macaroons addinvoice --amt 100
 ```
 
 ## invoiceのデコード
 
 ```bash
-lncli decodepayreq <invoice>
+lncli --no-macaroons decodepayreq <invoice>
 ```
 
 デコード例
 
 ```text
-$ lncli decodepayreq lntb17u1pd8dmetpp5hjewt9hzeywgzj3q6373ncsv
+$ lncli --no-macaroons decodepayreq lntb17u1pd8dmetpp5hjewt9hzeywgzj3q6373ncsv
 zc8reqckl76zfzku7tmu7w5d4wzsdpzxysy2umswfjhxum0yppk76twypgxzmnwvypfqvr3cegc6qkck
 9h58yrt56yrfynexpaqhtwujc6s3v5el3g7yrgsy9anxldskmqwwetw32teql70u8tvgc47rkelvtjgz
 mal7x3xcpfwhnf3
@@ -222,7 +222,7 @@ mal7x3xcpfwhnf3
   - testnetの場合、`lntb`で始まる。
 
 ```bash
-lncli payinvoice <invoice>
+lncli --no-macaroons payinvoice <invoice>
 ```
 
 # lncli --help
