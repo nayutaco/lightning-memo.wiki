@@ -2,10 +2,6 @@
 
 - [ElementsProject/lightning](https://github.com/ElementsProject/lightning)
 
-# 更新履歴
-
-- 2018/02/04
-
 # update application
 
 ```bash
