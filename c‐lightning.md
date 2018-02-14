@@ -151,6 +151,12 @@ rpcpassword=bitcoinpassword
 ./cli/lightning-cli invoice <amount_msat> <label> <description>
 ```
 
+### 送金
+
+```
+./cli/lightning-cli pay <bolt11 invoice>
+```
+
 # lightning-cli help
 
 ```
