@@ -1,3 +1,25 @@
+# toc
+
+  * [site](#site)
+  * [update application](#update-application)
+  * [設定](#設定)
+    * [lightningd](#lightningd)
+    * [~/.bitcoin/bitcoin.conf](#bitcoinbitcoinconf)
+  * [起動](#起動)
+    * [bitcoind](#bitcoind)
+    * [lightningd](#lightningd-1)
+      * [基本](#基本)
+      * [ログレベル指定](#ログレベル指定)
+      * [announcementするIPアドレス指定](#announcementするipアドレス指定)
+    * [lightning-cli](#lightning-cli)
+      * [状態確認](#状態確認)
+      * [入金](#入金)
+      * [相手ノードへの接続](#相手ノードへの接続)
+      * [チャネル開設](#チャネル開設)
+      * [invlice作成](#invlice作成)
+      * [送金](#送金)
+  * [lightning-cli help](#lightning-cli-help)
+
 # site
 
 - [ElementsProject/lightning](https://github.com/ElementsProject/lightning)
