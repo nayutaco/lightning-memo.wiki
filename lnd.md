@@ -216,7 +216,7 @@ lncli --no-macaroons listchannels
 lncli --no-macaroons addinvoice --amt 100
 ```
 
-## invoiceのデコード
+### invoiceのデコード
 
 ```bash
 lncli --no-macaroons decodepayreq <invoice>
@@ -250,7 +250,7 @@ mal7x3xcpfwhnf3
   - testnetの場合、`lntb`で始まる。
 
 ```bash
-lncli --no-macaroons payinvoice <invoice>
+lncli --no-macaroons payinvoice <BOLT11 invoice>
 ```
 
 # lncli --help
