@@ -21,7 +21,7 @@
       * [チャネル開設](#チャネル開設)
       * [チャネル開設状態](#チャネル開設状態)
       * [invoiceの作成](#invoiceの作成)
-    * [invoiceのデコード](#invoiceのデコード)
+      * [invoiceのデコード](#invoiceのデコード)
       * [invoiceを使用した送金](#invoiceを使用した送金)
   * [lncli --help](#lncli---help)
   * [デバッグ](#デバッグ)
