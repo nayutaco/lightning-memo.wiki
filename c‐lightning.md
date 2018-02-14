@@ -129,6 +129,8 @@ rpcpassword=bitcoinpassword
 ./cli/lightning-cli listpeers | jq
 ```
 
+### チャネル開設
+
 - connectが成功したら、`fundchannel`でチャネル開設開始
   - `amount`の単位はsatoshi
 
@@ -140,6 +142,16 @@ rpcpassword=bitcoinpassword
 
 ```
 ./cli/lightning-cli listpeers | jq
+```
+
+### invlice作成
+
+- amountの単位はmsatoshi
+- labelとdescriptionは目印程度なので、あまり考えなくて良い
+  - descriptionは、BOLT11形式のinvoiceに文字列(purpose of payment(ASCII))として載る
+
+```
+./cli/lightning-cli invoice <amount_msat> <label> <description>
 ```
 
 # lightning-cli help
