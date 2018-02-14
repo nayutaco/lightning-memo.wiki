@@ -108,7 +108,7 @@ rpcpassword=bitcoinpassword
 ./cli/lightning-cli newaddr
 ```
 
-- 送金したら、`listfunds`に現れるまでしばらく待つ
+- 送金したら、`listfunds`の`outputs`に現れるまでしばらく待つ
   - コマンドを何度も実行するのが面倒だったら、`watch -n 30 ./cli/lightning-cli listfunds`などとしておくとよいだろう
 
 ```
