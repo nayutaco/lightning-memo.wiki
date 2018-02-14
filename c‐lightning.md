@@ -16,8 +16,8 @@
       * [入金](#入金)
       * [相手ノードへの接続](#相手ノードへの接続)
       * [チャネル開設](#チャネル開設)
-      * [invlice作成](#invlice作成)
-      * [送金](#送金)
+      * [invoice作成](#invoice作成)
+      * [invoiceを使用した送金](#invoiceを使用した送金)
   * [lightning-cli help](#lightning-cli-help)
 
 # site
@@ -163,7 +163,7 @@ rpcpassword=bitcoinpassword
 ./cli/lightning-cli listpeers | jq
 ```
 
-### invlice作成
+### invoice作成
 
 - amountの単位はmsatoshi
 - labelとdescriptionは目印程度なので、あまり考えなくて良い
@@ -173,10 +173,13 @@ rpcpassword=bitcoinpassword
 ./cli/lightning-cli invoice <amount_msat> <label> <description>
 ```
 
-### 送金
+### invoiceを使用した送金
+
+- ここでいうinvoiceは、BOLT11形式を指す。
+  - testnetの場合、`lntb`で始まる。
 
 ```
-./cli/lightning-cli pay <bolt11 invoice>
+./cli/lightning-cli pay <BOLT11 invoice>
 ```
 
 # lightning-cli help
