@@ -120,7 +120,7 @@ rpcpassword=bitcoinpassword
 
 - walletにbalanceがない場合は、`lightning-cli`でアドレスを取得し、どこかから入金してもらう
   - `bitcoin-cli sendtoaddress <address> <amount BTC>`かfaucetになるだろう
-    - 状態がおかしくなったらDBを削除することもあるので、bitcoindのアドレスにfaucetで入金して、`bitcoin-cli sendtoaddress`がおすすめ
+    - 状態がおかしくなったらDBを削除することもあるので、`bitcoin-cli getnewaddress`で作ったアドレスにfaucetで入金して、`bitcoin-cli sendtoaddress`するのがおすすめ
     - 私は[このfaucet](https://testnet.manu.backend.hamburg/faucet)をよく使っている
 
 ```bash
