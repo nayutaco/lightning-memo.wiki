@@ -44,13 +44,17 @@ eclair.bitcoind.rpcuser=bitcoinuser
 eclair.bitcoind.rpcpassword=bitcoinpassword
 ```
 
-# 実行
+# 起動
+
+## eclair-node-x.x-yyyy.jar
 
 ```bash
 java -jar eclair-node-0.2-alpha10-0beca13.jar
 ```
 
-## エラー
+* 何もエラーがない場合、起動しても何も出力されないようである。
+
+### エラー
 
 * bitcoin.confとeclair.confの、JSON-RPC設定が不一致
 
@@ -58,7 +62,9 @@ java -jar eclair-node-0.2-alpha10-0beca13.jar
 fatal error: could not connect to bitcoind using json-rpc
 ```
 
-* (testnet) bitcoindのP2WPKH nested in BIP16 P2SHのアドレスにamountがない
+* (testnet) bitcoindのP2WPKH nested in BIP16 P2SHのアドレスにbalanceが全部入っていない
+  * 全部のbalanceがP2WPKH(in BIP16)に割り当てられていないといけない
+  * bitcoindを立ち上げたばかりであれば、P2WPKH(in BIP16)のアドレスを作って、Faucetから送金した方が楽
 
 ```bash
 fatal error: assertion failed: In testnet mode, make sure that all your UTXOs are p2sh-of-p2wpkh (check out our README for more details)
@@ -67,9 +73,17 @@ fatal error: assertion failed: In testnet mode, make sure that all your UTXOs ar
 ```bash
 対応
 
+$ bitcoin-cli getbalance
+zzzzzzzzzzzzz
 $ bitcoin-cli getnewaddress
 xxxxxxxxxxxxx
 $ bitcoin-cli addwitnessaddress xxxxxxxxxxxxx
 yyyyyyyyyyyyy
-$ bitcoin-cli sendtoaddress yyyyyyyyyyyyy zzz
+$ bitcoin-cli sendtoaddress yyyyyyyyyyyyy zzzzzzzzzzzzz
+(おそらくfeeがいくら足りないというエラーになる)
+$ bitcoin-cli sendtoaddress yyyyyyyyyyyyy ZZZZZZZZZZZZZ(zzzzzzzzzzzzzからfeeを引いた額)
 ```
+
+## ?
+
+testing...
