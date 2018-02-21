@@ -53,6 +53,20 @@ eclair.api.enabled=true
 eclair.api.password=xxxxx
 ```
 
+## nodeデフォルト値
+
+* accept_channelで取得した例
+
+```text
+dust_limit_sat= 546
+max_htlc_value_in_flight_msat= 100000000000
+channel_reserve_sat= 400
+min_depth= 2(funding額で変わる？)
+htlc_minimum_msat= 1
+to_self_delay= 144
+max_accepted_htlcs= 30
+```
+
 # 起動
 
 ## eclair-node-x.x-yyyy.jar
@@ -153,6 +167,9 @@ $ bitcoin-cli sendtoaddress yyyyyyyyyyyyy ZZZZZZZZZZZZZ(zzzzzzzzzzzzzからfee�
 
 * 相手からopenされ、feerate_per_kwがあまりにも違う場合はエラーを返してくる
   * 例： `local/remote feerates are too different: remoteFeeratePerKw=253 localFeeratePerKw=53760`
+    * このときの`bitcoin-cli estimatefee 6`は、`0.00001015`だった(estimatesmartfeeも同じ)
+      * 1015satoshiなので、ptarmiganはそれを4で割り、253にしている
+      * どうやって53760という値が出てきたのだろう？
 
 ### 送金
 
