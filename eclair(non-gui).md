@@ -1,5 +1,3 @@
-testing...
-
 # site
 
 * [ACINQ/eclair](https://github.com/ACINQ/eclair)
@@ -17,6 +15,13 @@ testing...
 sudo add-apt-repository -y ppa:webupd8team/java
 sudo apt update
 sudo apt install oracle-java8-installer
+```
+
+```bash
+mkdir path/to/somewhere
+cd path/to/somewhere
+wget https://raw.githubusercontent.com/ACINQ/eclair/master/eclair-core/eclair-cli
+chmod u+x eclair-cli
 ```
 
 # 設定
@@ -37,11 +42,15 @@ zmqpubrawtx=tcp://127.0.0.1:29000
 
 ## ~/.eclair/eclair.conf
 
-bitcoin.confが[デフォルト値](https://github.com/ACINQ/eclair/blob/master/eclair-core/src/main/resources/reference.conf)ならば、無くてもよいはず。
+* bitcoin.confが[デフォルト値](https://github.com/ACINQ/eclair/blob/master/eclair-core/src/main/resources/reference.conf)ならば、無くてもよいはず。
+* GUI版ではない場合、APIを使えるようにしないと何もできない。
+  * `eclair.api.password`の値は、ダウンロードした `eclair-cli`の8行目くらいにある `PASSWORD`も変更しておいた方がいろいろ楽だろう
 
 ```text
 eclair.bitcoind.rpcuser=bitcoinuser
 eclair.bitcoind.rpcpassword=bitcoinpassword
+eclair.api.enabled=true
+eclair.api.password=xxxxx
 ```
 
 # 起動
@@ -84,6 +93,79 @@ $ bitcoin-cli sendtoaddress yyyyyyyyyyyyy zzzzzzzzzzzzz
 $ bitcoin-cli sendtoaddress yyyyyyyyyyyyy ZZZZZZZZZZZZZ(zzzzzzzzzzzzzからfeeを引いた額)
 ```
 
-## ?
+## eclair-cli
 
-testing...
+### 状態確認
+
+- `getinfo`
+
+```bash
+./eclair-cli getinfo
+```
+
+- `peers`
+
+```bash
+./eclair-cli peers
+```
+
+- `channels`
+
+```bash
+./eclair-cli channels
+```
+
+- `allnodes`
+
+* おそらく、announcementされたnode
+
+```bash
+./eclair-cli allnodes
+```
+
+- `allchannels`
+
+* おそらく、announcementされたchannel
+
+```bash
+./eclair-cli allchannels
+```
+
+### 接続
+
+* hostはドメイン名でもよい
+* portはデフォルトでも省略できない
+
+```bash
+./eclair-cli connect <node_id> <host> <port>
+```
+
+### チャネル開設
+
+* fund_satoshiの単位はsatoshi
+* confirmation待ちになると`channel created`とログが出てくるようだ
+  * 自分がopenしようとした場合は、まだconfirmationが達していなくても、`./eclair-cli peers`では`channels`にカウントされている
+  * 相手がopenしようとした場合は、`./eclair-cli channels`で"WAIT_FOR_FUNDING_CONFIRMED"という状態になっているようだ
+
+```bash
+./eclair-cli open <node_id> <fund_satoshi>
+```
+
+* 相手からopenされ、feerate_per_kwがあまりにも違う場合はエラーを返してくる
+  * 例： `local/remote feerates are too different: remoteFeeratePerKw=253 localFeeratePerKw=53760`
+
+### 送金
+
+```bash
+./eclair-cli send <BOLT11 invoice>
+```
+
+### invoice作成
+
+* amount_msatの単位はmsatoshi
+* descriptionは文字列
+
+```bash
+./eclair-cli receive <amount_msat> <description>
+```
+
