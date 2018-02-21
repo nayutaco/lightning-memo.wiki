@@ -166,7 +166,7 @@ rpcpassword=bitcoinpassword
 
 ### invoice作成
 
-- amountの単位はmsatoshi
+- amount_msatの単位はmsatoshi
 - labelとdescriptionは目印程度なので、あまり考えなくて良い
   - descriptionは、BOLT11形式のinvoiceに文字列(purpose of payment(ASCII))として載る
 
