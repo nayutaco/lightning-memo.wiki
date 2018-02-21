@@ -36,6 +36,21 @@ zmqpubrawblock=tcp://127.0.0.1:29000
 zmqpubrawtx=tcp://127.0.0.1:29000
 ```
 
+## ~/.eclair/eclair.conf
+
+bitcoin.confが[デフォルト値](https://github.com/ACINQ/eclair/blob/master/eclair-core/src/main/resources/reference.conf)ならば、無くてもよいはず。
+
+```text
+eclair.bitcoind.rpcuser=rpcuser
+eclair.bitcoind.rpcpassword=rpcpassword
+eclair {
+        bitcoind {
+                rpcuser="rpcuser"
+                rpcpassword="rpcpassword"
+        }
+}
+```
+
 # 実行
 
 ```bash
