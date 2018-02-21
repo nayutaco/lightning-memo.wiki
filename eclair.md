@@ -29,7 +29,6 @@ sudo apt install oracle-java8-installer
 testnet=1
 server=1
 txindex=1
-
 rpcuser=bitcoinuser
 rpcpassword=bitcoinpassword
 zmqpubrawblock=tcp://127.0.0.1:29000
@@ -41,19 +40,36 @@ zmqpubrawtx=tcp://127.0.0.1:29000
 bitcoin.confが[デフォルト値](https://github.com/ACINQ/eclair/blob/master/eclair-core/src/main/resources/reference.conf)ならば、無くてもよいはず。
 
 ```text
-eclair.bitcoind.rpcuser=rpcuser
-eclair.bitcoind.rpcpassword=rpcpassword
-eclair {
-        bitcoind {
-                rpcuser="rpcuser"
-                rpcpassword="rpcpassword"
-        }
-}
+eclair.bitcoind.rpcuser=bitcoinuser
+eclair.bitcoind.rpcpassword=bitcoinpassword
 ```
 
 # 実行
 
 ```bash
 java -jar eclair-node-0.2-alpha10-0beca13.jar
+```
+
+## エラー
+
+* bitcoin.confとeclair.confの、JSON-RPC設定が不一致
+
+```bash
 fatal error: could not connect to bitcoind using json-rpc
+```
+
+* (testnet) bitcoindのP2WPKH nested in BIP16 P2SHのアドレスにamountがない
+
+```bash
+fatal error: assertion failed: In testnet mode, make sure that all your UTXOs are p2sh-of-p2wpkh (check out our README for more details)
+```
+
+```bash
+対応
+
+$ bitcoin-cli getnewaddress
+xxxxxxxxxxxxx
+$ bitcoin-cli addwitnessaddress xxxxxxxxxxxxx
+yyyyyyyyyyyyy
+$ bitcoin-cli sendtoaddress yyyyyyyyyyyyy zzz
 ```
