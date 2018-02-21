@@ -129,20 +129,18 @@ $ bitcoin-cli sendtoaddress yyyyyyyyyyyyy ZZZZZZZZZZZZZ(zzzzzzzzzzzzzからfee�
 ./eclair-cli channels
 ```
 
-- `allnodes`
+- `channel`
+  * balanceを見ることができる
 
-* おそらく、announcementされたnode
+```bash
+./eclair-cli channel <channelId>
+```
+
+- `allnodes`
+  * おそらく、announcementされたnode
 
 ```bash
 ./eclair-cli allnodes
-```
-
-- `allchannels`
-
-* おそらく、announcementされたchannel
-
-```bash
-./eclair-cli allchannels
 ```
 
 ### 接続
