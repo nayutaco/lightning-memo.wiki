@@ -1,1 +1,44 @@
 testing...
+
+# site
+
+* [ACINQ/eclair](https://github.com/ACINQ/eclair)
+
+# install/update
+
+* 定期的にリリースされているため、それを使用すると良い
+  * [Release](https://github.com/ACINQ/eclair/releases)
+* Windows/Mac/Linuxで使用可能
+  * ここでは何も書いていない場合、Azure上のUbuntu16.04で動作させる
+  * java環境はこのようにしてインストールするとよい
+    * java8にしたが、java9は確認していない
+
+```bash
+sudo add-apt-repository -y ppa:webupd8team/java
+sudo apt update
+sudo apt install oracle-java8-installer
+```
+
+# 設定
+
+* [v0.2-alpha10](https://github.com/ACINQ/eclair/releases/tag/v0.2-alpha10)
+
+## ~/.bitcoin/bitcoind
+
+```text
+testnet=1
+server=1
+txindex=1
+
+rpcuser=bitcoinuser
+rpcpassword=bitcoinpassword
+zmqpubrawblock=tcp://127.0.0.1:29000
+zmqpubrawtx=tcp://127.0.0.1:29000
+```
+
+# 実行
+
+```bash
+java -jar eclair-node-0.2-alpha10-0beca13.jar
+fatal error: could not connect to bitcoind using json-rpc
+```
