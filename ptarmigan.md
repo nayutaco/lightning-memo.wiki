@@ -42,4 +42,19 @@ rpcpassword=bitcoinpassword
 
 # 起動
 
-- 編集中
+### ディレクトリ
+
+* `git clone`した`install`ディレクトリにビルドした実行ファイルをコピーしている。
+* DBや設定ファイルをカレントディレクトリに作成しているため、作業用ディレクトリを作成するのが良い。
+
+```bash
+cd path/to/ptarmigan/install
+mkdir node
+cd node
+```
+
+### 基本
+
+```bash
+../ucoind
+```
