@@ -243,8 +243,6 @@ mal7x3xcpfwhnf3
 }
 ```
 
-- ptarmiganでも`ucoincli -t -r <invoice> 0` とすると、デコードだけする
-
 ### 送金
 
 - ここでいうinvoiceは、BOLT11形式を指す。
