@@ -245,9 +245,6 @@ mal7x3xcpfwhnf3
 
 ### 送金
 
-- ここでいうinvoiceは、BOLT11形式を指す。
-  - testnetの場合、`lntb`で始まる。
-
 ```bash
 lncli --no-macaroons payinvoice <BOLT11 invoice>
 ```
