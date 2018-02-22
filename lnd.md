@@ -46,6 +46,7 @@ go install . ./cmd/...
 
 - [サンプル](https://github.com/lightningnetwork/lnd/blob/master/sample-lnd.conf)
 - 私が使っている設定
+  - macaroonがよくわからないので、`no-macaroons`にしている。
 
 ```text:~/.lnd/lnd.conf
 [Application Options]
@@ -125,7 +126,7 @@ lnd --debuglevel=warn
 lnd --externalip=<IP address>
 ```
 
-## lncli --no-macaroons
+## lncli
 
 - 面倒であれば、`.bashrc` に `alias lncli='lncli --no-macaroons'`などとしておくのがよいだろう
 
