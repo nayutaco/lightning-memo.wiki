@@ -1,4 +1,4 @@
-# toc
+# Table of Contents
 
   * [site](#site)
   * [update application](#update-application)
