@@ -155,12 +155,6 @@ $ bitcoin-cli sendtoaddress yyyyyyyyyyyyy ZZZZZZZZZZZZZ(zzzzzzzzzzzzzからfee�
       * 1015satoshiなので、ptarmiganはそれを4で割り、253にしている
       * どうやって53760という値が出てきたのだろう？
 
-### 送金
-
-```bash
-./eclair-cli send <BOLT11 invoice>
-```
-
 ### invoice作成
 
 * amount_msatの単位はmsatoshi
@@ -170,3 +164,55 @@ $ bitcoin-cli sendtoaddress yyyyyyyyyyyyy ZZZZZZZZZZZZZ(zzzzzzzzzzzzzからfee�
 ./eclair-cli receive <amount_msat> <description>
 ```
 
+### 送金
+
+```bash
+./eclair-cli send <BOLT11 invoice>
+```
+
+# eclair-cli help
+
+```text
+$ ./eclair-cli help
+Usage: eclair-cli [OPTION]... [COMMAND]
+Client for an eclair node.
+
+With COMMAND is one of the command listed by eclair-cli help.
+
+  -p <password>         api's password
+  -a <address>          Override the api URL with <address>
+  -v                    Outputs full json returned by the API
+
+Examples:
+  eclair-cli -a localhost:1234 peers     list the peers
+  eclair-cli close 006fb...              closes the channel with id 006fb...
+
+Note: Uses the json-rpc api exposed by the node on localhost:8080. Make sure the api is enabled.
+Full documentation at: <https://github.com/ACINQ/eclair>
+
+Available commands:
+
+[
+  "connect (uri): open a secure connection to a lightning node",
+  "connect (nodeId, host, port): open a secure connection to a lightning node",
+  "open (nodeId, fundingSatoshi, pushMsat = 0, channelFlags = 0x01): open a channel with another lightning node",
+  "peers: list existing local peers",
+  "channels: list existing local channels",
+  "channels (nodeId): list existing local channels to a particular nodeId",
+  "channel (channelId): retrieve detailed information about a given channel",
+  "allnodes: list all known nodes",
+  "allchannels: list all known channels",
+  "allupdates: list all channels updates",
+  "allupdates (nodeId): list all channels updates for this nodeId",
+  "receive (amountMsat, description): generate a payment request for a given amount",
+  "send (amountMsat, paymentHash, nodeId): send a payment to a lightning node",
+  "send (paymentRequest): send a payment to a lightning node using a BOLT11 payment request",
+  "send (paymentRequest, amountMsat): send a payment to a lightning node using a BOLT11 payment request and a custom amount",
+  "close (channelId): close a channel",
+  "close (channelId, scriptPubKey): close a channel and send the funds to the given scriptPubKey",
+  "checkpayment (paymentHash): returns true if the payment has been received, false otherwise",
+  "checkpayment (paymentRequest): returns true if the payment has been received, false otherwise",
+  "getinfo: returns info about the blockchain and this node",
+  "help: display this message"
+]
+```
