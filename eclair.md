@@ -83,19 +83,19 @@ java -jar eclair-node-0.2-alpha10-0beca13.jar
 
 ### エラー
 
+```bash
+fatal error: could not connect to bitcoind using json-rpc
+```
+
 * bitcoin.confとeclair.confの、JSON-RPC設定が不一致
 
 ```bash
-fatal error: could not connect to bitcoind using json-rpc
+fatal error: assertion failed: In testnet mode, make sure that all your UTXOs are p2sh-of-p2wpkh (check out our README for more details)
 ```
 
 * (testnet) bitcoindのP2WPKH nested in BIP16 P2SHのアドレスにbalanceが全部入っていない
   * 全部のbalanceがP2WPKH(in BIP16)に割り当てられていないといけない
   * bitcoindを立ち上げたばかりであれば、P2WPKH(in BIP16)のアドレスを作って、Faucetから送金した方が楽
-
-```bash
-fatal error: assertion failed: In testnet mode, make sure that all your UTXOs are p2sh-of-p2wpkh (check out our README for more details)
-```
 
 ```bash
 対応
