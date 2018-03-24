@@ -1,5 +1,3 @@
-# words
-
 ## E
 
 * `estimatesmartfee` (2018/03/24)
