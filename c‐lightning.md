@@ -18,6 +18,7 @@
       * [チャネル開設](#チャネル開設)
       * [invoice作成](#invoice作成)
       * [送金](#送金)
+      * [チャネル閉鎖](#チャネル閉鎖)
   * [lightning-cli help](#lightning-cli-help)
 
 # site
@@ -180,80 +181,139 @@ rpcpassword=bitcoinpassword
 ./cli/lightning-cli pay <BOLT11 invoice>
 ```
 
+### チャネル閉鎖
+
+```
+./cli/lightning-cli close <peer node_id>
+```
+
 # lightning-cli help
 
 ```
 ./cli/lightning-cli help
-command=dev-blockheight
-description=Show current block height
-command=dev-setfees
-description=Set feerate in satoshi-per-kw for {immediate}, {normal} and {slow} (each is optional, when set, separate by spaces) and show the value of those three feerates
-command=listnodes
-description=Show all nodes in our local network view
-command=getroute
-description=Show route to {id} for {msatoshi}, using {riskfactor} and optional {cltv} (default 9)
-command=listchannels
-description=Show all known channels
-command=invoice
-description=Create an invoice for {msatoshi} with {label} and {description} with optional {expiry} seconds (default 1 hour)
-command=listinvoice
-description=(DEPRECATED) Show invoice {label} (or all, if no {label}))
-command=listinvoices
-description=Show invoice {label} (or all, if no {label})
-command=delinvoice
-description=Delete unpaid invoice {label} with {status}
-command=waitanyinvoice
-description=Wait for the next invoice to be paid, after {lastpay_index} (if supplied)
-command=waitinvoice
-description=Wait for an incoming payment matching the invoice with {label}
-command=decodepay
-description=Decode {bolt11}, using {description} if necessary
-command=help
-description=List available commands, or give verbose help on one command.
-command=stop
-description=Shut down the lightningd process
-command=getlog
-description=Show logs, with optional log {level} (info|unusual|debug|io)
-command=dev-rhash
-description=Show SHA256 of {secret}
-command=dev-crash
-description=Crash lightningd by calling fatal()
-command=getinfo
-description=Show information about this node
-command=listconfigs
-description=List all configuration options, or with [config], just that one.
-command=sendpay
-description=Send along {route} in return for preimage of {rhash}
-command=pay
-description=Send payment specified by {bolt11} with optional {msatoshi} (if and only if {bolt11} does not have amount), {description} (required if {bolt11} uses description hash) and {riskfactor} (default 1.0)
-command=listpayments
-description=Show outgoing payments
-command=connect
-description=Connect to {id} at {host} (which can end in ':port' if not default)
-command=listpeers
-description=Show current peers, if {level} is set, include {log}s
-command=fundchannel
-description=Fund channel with {id} using {satoshi} satoshis
-command=close
-description=Close the channel with peer {id}
-command=dev-sign-last-tx
-description=Sign and show the last commitment transaction with peer {id}
-command=dev-fail
-description=Fail with peer {id}
-command=dev-reenable-commit
-description=Re-enable the commit timer on peer {id}
-command=dev-ping
-description=Send {peerid} a ping of length {len} asking for {pongbytes}
-command=dev-memdump
-description=Show memory objects currently in use
-command=dev-memleak
-description=Show unreferenced memory objects
-command=withdraw
-description=Send to {destination} address {satoshi} (or 'all') amount via Bitcoin transaction
-command=newaddr
-description=Get a new address to fund a channel
-command=listfunds
-description=Show funds available for opening channels
-command=dev-rescan-outputs
-description=Synchronize the state of our funds with bitcoind
+dev-blockheight
+    Show current block height
+
+dev-setfees
+    Set feerate in satoshi-per-kw for {immediate}, {normal} and {slow} (each is optional, when set, separate by spaces) and show the value of those three feerates
+
+connect
+    Connect to {id} at {host} (which can end in ':port' if not default). {id} can also be of the form id@host
+
+listnodes
+    Show node {id} (or all, if no {id}), in our local network view
+
+getroute
+    Show route to {id} for {msatoshi}, using {riskfactor} and optional {cltv} (default 9). If specified search from {fromid} otherwise use this node as source. Randomize the route with up to {fuzzpercent} (0.0 -> 100.0, default 5.0) using {seed} as an arbitrary-size string seed.
+
+listchannels
+    Show channel {short_channel_id} (or all known channels, if no {short_channel_id})
+
+invoice
+    Create an invoice for {msatoshi} with {label} and {description} with optional {expiry} seconds (default 1 hour)
+
+listinvoice
+    (DEPRECATED) Show invoice {label} (or all, if no {label}))
+
+listinvoices
+    Show invoice {label} (or all, if no {label})
+
+delinvoice
+    Delete unpaid invoice {label} with {status}
+
+delexpiredinvoice
+    Delete all expired invoices that expired as of given {maxexpirytime} (a UNIX epoch time), or all expired invoices if not specified
+
+autocleaninvoice
+    Set up autoclean of expired invoices. Perform cleanup every {cycle_seconds} (default 3600), or disable autoclean if 0. Clean up expired invoices that have expired for {expired_by} seconds (default 86400).
+
+waitanyinvoice
+    Wait for the next invoice to be paid, after {lastpay_index} (if supplied)
+
+waitinvoice
+    Wait for an incoming payment matching the invoice with {label}, or if the invoice expires
+
+decodepay
+    Decode {bolt11}, using {description} if necessary
+
+help
+    List available commands, or give verbose help on one command.
+
+stop
+    Shut down the lightningd process
+
+dev-rhash
+    Show SHA256 of {secret}
+
+dev-crash
+    Crash lightningd by calling fatal()
+
+getinfo
+    Show information about this node
+
+getlog
+    Show logs, with optional log {level} (info|unusual|debug|io)
+
+fundchannel
+    Fund channel with {id} using {satoshi} satoshis
+
+listconfigs
+    List all configuration options, or with [config], just that one.
+
+sendpay
+    Send along {route} in return for preimage of {payment_hash}
+
+waitsendpay
+    Wait for payment attempt on {payment_hash} to succeed or fail, but only up to {timeout} seconds.
+
+listpayments
+    Show outgoing payments
+
+pay
+    Send payment specified by {bolt11} with optional {msatoshi} (if and only if {bolt11} does not have amount), {description} (required if {bolt11} uses description hash), {riskfactor} (default 1.0), {maxfeepercent} (default 0.5) the maximum acceptable fee as a percentage (e.g. 0.5 => 0.5%), and {retry_for} (default 60) the integer number of seconds before we stop retrying
+
+listpeers
+    Show current peers, if {level} is set, include logs for {id}
+
+close
+    Close the channel with peer {id}
+
+disconnect
+    Disconnect from {id} that has previously been connected to using connect
+
+dev-sign-last-tx
+    Sign and show the last commitment transaction with peer {id}
+
+dev-fail
+    Fail with peer {id}
+
+dev-reenable-commit
+    Re-enable the commit timer on peer {id}
+
+dev-forget-channel
+    Forget the channel with peer {id}, ignore UTXO check with {force}='true'.
+
+dev-ping
+    Send {peerid} a ping of length {len} asking for {pongbytes}
+
+dev-memdump
+    Show memory objects currently in use
+
+dev-memleak
+    Show unreferenced memory objects
+
+withdraw
+    Send to {destination} address {satoshi} (or 'all') amount via Bitcoin transaction
+
+newaddr
+    Get a new {bech32, p2sh-segwit} address to fund a channel
+
+dev-listaddrs
+    Show addresses list up to derivation {index} (default is the last bip32 index)
+
+listfunds
+    Show available funds from the internal wallet
+
+dev-rescan-outputs
+    Synchronize the state of our funds with bitcoind
 ```
