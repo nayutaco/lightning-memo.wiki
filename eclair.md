@@ -46,7 +46,6 @@ chmod u+x eclair-cli
 
 * [v0.2-alpha11](https://github.com/ACINQ/eclair/releases/tag/v0.2-alpha11)
   * change DB format from alpha10
-* [v0.2-alpha10](https://github.com/ACINQ/eclair/releases/tag/v0.2-alpha10)
 
 ## ~/.bitcoin/bitcoind
 
@@ -73,12 +72,38 @@ eclair.api.enabled=true
 eclair.api.password=xxxxx
 ```
 
+## regtest
+
+* ~/.bitcoin/bitcoin.conf
+
+```text
+regtest=1
+server=1
+txindex=1
+
+rpcuser=bitcoinuser
+rpcpassword=bitcoinpassword
+zmqpubrawblock=tcp://127.0.0.1:29000
+zmqpubrawtx=tcp://127.0.0.1:29000
+```
+
+* ~/.eclair/eclair.conf
+
+```text
+eclair.chain=regtest
+eclair.bitcoind.rpcuser=bitcoinuser
+eclair.bitcoind.rpcpassword=bitcoinpassword
+eclair.bitcoind.rpcport=18443
+eclair.api.enabled=true
+eclair.api.password=xxxxx
+```
+
 # 起動
 
 ## eclair-node-x.x-yyyy.jar
 
 ```bash
-java -jar eclair-node-0.2-alpha10-0beca13.jar
+java -jar eclair-node-0.2-alpha11-dbb4f5b.jar
 ```
 
 * 何もエラーがない場合、起動しても何も出力されないようである。
