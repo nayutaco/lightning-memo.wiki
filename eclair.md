@@ -44,6 +44,8 @@ chmod u+x eclair-cli
 
 # 設定
 
+* [v0.2-alpha11](https://github.com/ACINQ/eclair/releases/tag/v0.2-alpha11)
+  * change DB format from alpha10
 * [v0.2-alpha10](https://github.com/ACINQ/eclair/releases/tag/v0.2-alpha10)
 
 ## ~/.bitcoin/bitcoind
