@@ -100,6 +100,20 @@ eclair.api.password=xxxxx
 
 # 起動
 
+## bitcoind
+
+* bitcoind v0.16
+
+```bash
+bitcoind -deprecatedrpc=addwitnessaddress -daemon
+```
+
+* bitcoind v0.15
+
+```bash
+bitcoind -daemon
+```
+
 ## eclair-node-x.x-yyyy.jar
 
 ```bash
