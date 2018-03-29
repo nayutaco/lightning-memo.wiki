@@ -20,6 +20,7 @@
       * [送金](#送金)
       * [チャネル閉鎖](#チャネル閉鎖)
   * [lightning-cli help](#lightning-cli-help)
+  * [devel](#devel)
 
 # site
 
@@ -317,3 +318,8 @@ listfunds
 dev-rescan-outputs
     Synchronize the state of our funds with bitcoind
 ```
+
+# devel
+
+* `update_fulfill_htlc`を送信させない
+  * [issue 366](https://github.com/ElementsProject/lightning/issues/366#issuecomment-346249070)
