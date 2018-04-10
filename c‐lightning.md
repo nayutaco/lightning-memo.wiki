@@ -73,7 +73,7 @@ rpcpassword=bitcoinpassword
 
 ### ログレベル指定
 
-- `debug, info, unusual, broken`
+- `io, debug, info, unusual, broken`
 
 ```bash
 ./lightningd/lightningd --network=testnet --log-level=debug
