@@ -179,10 +179,10 @@ lncli --no-macaroons newaddress np2wkh
 ```
 
 - balanceの確認
-  - `--witness_only=true`を付けて`confirmed_balance`に値が出てこないと、`lnd`から送金できない。
+  `confirmed_balance` に値が入るまで待つ。
 
 ```bash
-lncli --no-macaroons walletbalance --witness_only=true
+lncli --no-macaroons walletbalance
 ```
 
 ### 相手ノードへの接続
