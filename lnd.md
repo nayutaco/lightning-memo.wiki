@@ -34,14 +34,6 @@
 
 # update application
 
-* lnd 0.4より前
-
-```bash
-cd $GOPATH/src/github.com/lightningnetwork/lnd
-git pull && glide install
-go install . ./cmd/...
-```
-
 * [lnd 0.4](https://github.com/lightningnetwork/lnd/releases/tag/v0.4-beta)以降
   * `dep`というものを使うようになったので、持っていない場合は[インストールを行う](https://github.com/lightningnetwork/lnd/blob/master/docs/INSTALL.md#preliminaries)必要あり
     * `go get -u github.com/golang/dep/cmd/dep`
