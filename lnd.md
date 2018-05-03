@@ -23,6 +23,7 @@
       * [invoiceの作成](#invoiceの作成)
       * [invoiceのデコード](#invoiceのデコード)
       * [送金](#送金)
+      * [チャネル閉鎖](#チャネル閉鎖)
   * [lncli --help](#lncli---help)
   * [デバッグ](#デバッグ)
     * [log](#log)
@@ -251,6 +252,23 @@ mal7x3xcpfwhnf3
 
 ```bash
 lncli --no-macaroons payinvoice <BOLT11 invoice>
+```
+
+### チャネル閉鎖
+
+* <funding_txindex>を指定しないと `[lncli] rpc error: code = Unknown desc = unable to find channel` となることがある
+  * txindexが0の場合は省略可能なだけか？
+
+* mutual close
+
+```bash
+lncli --no-macaroons closechannel <funding_txid> <funding_txindex>
+```
+
+* unilateral close
+
+```bash
+lncli --no-macaroons closechannel --force <funding_txid> <funding_txindex>
 ```
 
 # lncli --help
