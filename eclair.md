@@ -269,3 +269,33 @@ Available commands:
   "help: display this message"
 ]
 ```
+
+# fee
+
+* [dir](https://github.com/ACINQ/eclair/tree/master/eclair-core/src/main/scala/fr/acinq/eclair/blockchain/fee)
+
+* [estimatesmartfeeしているところ？](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/blockchain/fee/BitcoinCoreFeeProvider.scala)
+  * 取得できればその値を、できなかったら[defaultFeerates](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/Setup.scala#L140-L147)を使うのか。
+  * [bitcoinfees.earn.com](https://bitcoinfees.earn.com/api/v1/fees/list)のサービスを使っている？？
+    * [src](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/blockchain/fee/EarnDotComFeeProvider.scala#L44)
+    * mainnetとtestnetで使い分けているのだろうか？
+
+```
+  def estimateSmartFee(nBlocks: Int): Future[Long] =
+    rpcClient.invoke("estimatesmartfee", nBlocks).map(BitcoinCoreFeeProvider.parseFeeEstimate)
+
+  override def getFeerates: Future[FeeratesPerKB] = for {
+    block_1 <- estimateSmartFee(1)
+    blocks_2 <- estimateSmartFee(2)
+    blocks_6 <- estimateSmartFee(6)
+    blocks_12 <- estimateSmartFee(12)
+    blocks_36 <- estimateSmartFee(36)
+    blocks_72 <- estimateSmartFee(72)
+  } yield FeeratesPerKB(
+    block_1 = if (block_1 > 0) block_1 else defaultFeerates.block_1,
+    blocks_2 = if (blocks_2 > 0) blocks_2 else defaultFeerates.blocks_2,
+    blocks_6 = if (blocks_6 > 0) blocks_6 else defaultFeerates.blocks_6,
+    blocks_12 = if (blocks_12 > 0) blocks_12 else defaultFeerates.blocks_12,
+    blocks_36 = if (blocks_36 > 0) blocks_36 else defaultFeerates.blocks_36,
+    blocks_72 = if (blocks_72 > 0) blocks_72 else defaultFeerates.blocks_72)
+```
