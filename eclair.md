@@ -277,6 +277,7 @@ Available commands:
     * [下の行](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/package.scala#L98)に変換式があった
   * 最小値が253である根拠の計算も、その下のコメントに書いてあった
     * が、よくわからん。segwitになってvsize方式になったのだが、関係しているのか。
+* feerateの取得は[10分ごと](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/Setup.scala#L154-L161)か？
 * [estimatesmartfeeしているところ？](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/blockchain/fee/BitcoinCoreFeeProvider.scala)
   * 取得できればその値を、できなかったら[defaultFeerates](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/Setup.scala#L140-L147)を使うのか。
   * [bitcoinfees.earn.com](https://bitcoinfees.earn.com/api/v1/fees/list)のサービスを使っている？？
