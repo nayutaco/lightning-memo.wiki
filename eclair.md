@@ -272,13 +272,17 @@ Available commands:
 
 # fee
 
-* [dir](https://github.com/ACINQ/eclair/tree/master/eclair-core/src/main/scala/fr/acinq/eclair/blockchain/fee)
-
+* [feerate_per_kwをbyte単位のfeerateに変換しているところ？](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/package.scala#L69)
+  * 1000で割って4倍しているから、feerate_per_kwは4分の1しているということか
+    * [下の行](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/package.scala#L98)に変換式があった
+  * 最小値が253である根拠の計算も、その下のコメントに書いてあった
+    * が、よくわからん。segwitになってvsize方式になったのだが、関係しているのか。
 * [estimatesmartfeeしているところ？](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/blockchain/fee/BitcoinCoreFeeProvider.scala)
   * 取得できればその値を、できなかったら[defaultFeerates](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/Setup.scala#L140-L147)を使うのか。
   * [bitcoinfees.earn.com](https://bitcoinfees.earn.com/api/v1/fees/list)のサービスを使っている？？
     * [src](https://github.com/ACINQ/eclair/blob/924efeabe342192193ed386c176a4e304d0fecfb/eclair-core/src/main/scala/fr/acinq/eclair/blockchain/fee/EarnDotComFeeProvider.scala#L44)
     * mainnetとtestnetで使い分けているのだろうか？
+    * Setup.scalaはbitcoindとelectrumの分岐もあるので、なんかやってるんだろう、きっと。
 
 ```
   def estimateSmartFee(nBlocks: Int): Future[Long] =
