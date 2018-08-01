@@ -56,5 +56,17 @@ cd node
 ### 基本
 
 ```bash
-../ucoind
+../ptarmd
+```
+
+## debug
+
+`node_announcement`数
+```bash
+../showdb -n | jq -c '.[] | length'
+```
+
+`channel_announcement`数
+```.bash
+../showdb -c | jq -c '.[] | length'
 ```
