@@ -1,11 +1,9 @@
-# lightning-integration
-
-## URL
+# URL
 
 * [lightning-integration](https://github.com/cdecker/lightning-integration)
 * [lightning-integration@gondo](https://github.com/nayuta-gondo/lightning-integration)
 
-## usage
+# usage
 
 * `make clients`で全部ビルド
   * だけどgoのパッケージとか入れとかないといけない。
