@@ -9,4 +9,19 @@
   * だけどgoのパッケージとか入れとかないといけない。
   * GOPATHの設定とかも
   * eclairのguiのモジュールのビルドがエラーになるけど気にしない。
+
+# execute
+
+* 全部
+
+```bash
+pytest -v test.py -s
+```
+
+* 一部
+
+```bash
+
+```
+
 * ログやDBは /tmp/lightning-???? 下に保存される
