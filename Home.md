@@ -4,3 +4,4 @@
 - [[eclair]]
 - [[lnd]]
 - [[ptarmigan]]
+- [[lightning integration]]
