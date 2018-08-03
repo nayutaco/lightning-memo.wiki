@@ -72,9 +72,6 @@ bitcoin.node=bitcoind
 bitcoin.testnet=1
 ; bitcoin.regtest=1
 bitcoin.active=1
-bitcoind.rpcuser=bitcoinuser
-bitcoind.rpcpass=bitcoinpassword
-bitcoind.zmqpath=tcp://127.0.0.1:29000
 ```
 
 ~/.bitcoin/bitcoin.conf
