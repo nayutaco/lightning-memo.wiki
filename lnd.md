@@ -54,11 +54,11 @@ cd $GOPATH/src/github.com/lightningnetwork/lnd; git pull && dep ensure; go insta
 ## ~/.lnd/lnd.conf
 
 - [サンプル](https://github.com/lightningnetwork/lnd/blob/master/sample-lnd.conf)
-
+- [`nobootstrap=1`](https://github.com/lightningnetwork/lnd/blob/3036fc01817eedd1821c2945e04c0e79b69a8453/sample-lnd.conf#L96-L99) すると、自動的に他のノードを検索しにいかなくなる
+  - `lncli listpeers` で何も出てこないので、そうなのだろう
+  - `lnd`がどうやってノードを見つけているのかはわかっていない。mDNSか？
 
 ### 私が使っている設定(bitcoind版)
-
-- macaroonがよくわからないので、`no-macaroons`にしている。
 
 ```text
 [Application Options]
@@ -92,8 +92,6 @@ zmqpubrawtx=tcp://127.0.0.1:29000
 
 ### 私が使っている設定(btcd版)
 
-- macaroonがよくわからないので、`no-macaroons`にしている。
-
 ```text:~/.lnd/lnd.conf
 [Application Options]
 debughtlc=true
@@ -106,10 +104,6 @@ bitcoin.active=1
 bitcoin.testnet=1
 bitcoin.node=btcd
 ```
-
-- [`nobootstrap=1`](https://github.com/lightningnetwork/lnd/blob/3036fc01817eedd1821c2945e04c0e79b69a8453/sample-lnd.conf#L96-L99) すると、自動的に他のノードを検索しにいかなくなる
-  - `lncli listpeers` で何も出てこないので、そうなのだろう
-  - `lnd`がどうやってノードを見つけているのかはわかっていない。mDNSか？
 
 ~/.btcd/btcd.conf
 
