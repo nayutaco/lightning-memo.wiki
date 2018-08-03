@@ -55,8 +55,45 @@ cd $GOPATH/src/github.com/lightningnetwork/lnd; git pull && dep ensure; go insta
 ## ~/.lnd/lnd.conf
 
 - [サンプル](https://github.com/lightningnetwork/lnd/blob/master/sample-lnd.conf)
-- 私が使っている設定
-  - macaroonがよくわからないので、`no-macaroons`にしている。
+
+
+### 私が使っている設定(bitcoind版)
+
+- macaroonがよくわからないので、`no-macaroons`にしている。
+
+```text
+[Application Options]
+debuglevel=trace
+debughtlc=true
+no-macaroons=true
+nobootstrap=1
+
+[Bitcoin]
+bitcoin.node=bitcoind
+bitcoin.testnet=1
+; bitcoin.regtest=1
+bitcoin.active=1
+bitcoind.rpcuser=bitcoinuser
+bitcoind.rpcpass=bitcoinpassword
+bitcoind.zmqpath=tcp://127.0.0.1:29000
+```
+
+~/.bitcoin/bitcoin.conf
+```text
+rpcuser=bitcoinuser
+rpcpassword=bitcoinpassword
+server=1
+txindex=1
+testnet=1
+#regtest=1
+rpcport=18443
+zmqpubrawblock=tcp://127.0.0.1:29000
+zmqpubrawtx=tcp://127.0.0.1:29000
+```
+
+### 私が使っている設定(btcd版)
+
+- macaroonがよくわからないので、`no-macaroons`にしている。
 
 ```text:~/.lnd/lnd.conf
 [Application Options]
