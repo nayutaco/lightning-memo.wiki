@@ -44,6 +44,11 @@ cd $GOPATH/src/github.com/lightningnetwork/lnd
 git pull && dep ensure
 go install . ./cmd/...
 ```
+* 1行で
+
+```bash
+cd $GOPATH/src/github.com/lightningnetwork/lnd; git pull && dep ensure; go install . ./cmd/...
+```
 
 # 設定
 
