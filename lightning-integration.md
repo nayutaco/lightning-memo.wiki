@@ -21,7 +21,8 @@ pytest -v test.py -s
 * 一部
 
 ```bash
-
+pytest -v test.py -s -k 'テスト名'
+pytest -v test.py -s -k 'test_connect[eclair_eclair]'
 ```
 
 * ログやDBは /tmp/lightning-???? 下に保存される
