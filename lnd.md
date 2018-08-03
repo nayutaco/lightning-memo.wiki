@@ -112,9 +112,7 @@ bitcoin.node=btcd
   - `lncli listpeers` で何も出てこないので、そうなのだろう
   - `lnd`がどうやってノードを見つけているのかはわかっていない。mDNSか？
 
-## ~/.btcd/btcd.conf
-
-- 私が使っている設定
+~/.btcd/btcd.conf
 
 ```text:~/.btcd/btcd.conf
 testnet=1
