@@ -1,16 +1,16 @@
-# URL
+## URL
 
 * [lightning-integration](https://github.com/cdecker/lightning-integration)
 * [lightning-integration@gondo](https://github.com/nayuta-gondo/lightning-integration)
 
-# usage
+## usage
 
 * `make clients`で全部ビルド
   * だけどgoのパッケージとか入れとかないといけない。
   * GOPATHの設定とかも
   * eclairのguiのモジュールのビルドがエラーになるけど気にしない。
 
-# execute
+## execute
 
 * 全部
 
@@ -26,5 +26,13 @@ pytest -v test.py -k 'test_connect[eclair_eclair]'
 pytest -v test.py -k 'test_forwarded_payment and ptarmigan'
 ```
 
+## result
+
 * ログやDBは /tmp/lightning-???? 下に保存される
 * 最後に失敗したテストは `<PYTEST DIR>/.cache/v/cache/lastfailed` に名前が残っている
+
+## trouble
+
+* `bitcoind`が既に起動している
+* 何かのスクリプトが起動している
+* ディスクに空きがない
