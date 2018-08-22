@@ -21,8 +21,9 @@ pytest -v test.py -s
 * 一部
 
 ```bash
-pytest -v test.py -s -k ptarmigan
-pytest -v test.py -s -k 'test_connect[eclair_eclair]'
+pytest -v test.py -k ptarmigan
+pytest -v test.py -k 'test_connect[eclair_eclair]'
+pytest -v test.py -k 'test_forwarded_payment and ptarmigan'
 ```
 
 * ログやDBは /tmp/lightning-???? 下に保存される
