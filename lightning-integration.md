@@ -21,8 +21,13 @@ pytest -v test.py -s
 * 一部
 
 ```bash
+# ptarmiganの入ったテストのみ実施
 pytest -v test.py -k ptarmigan
+
+# 接続(eclair--eclair)のみ実施
 pytest -v test.py -k 'test_connect[eclair_eclair]'
+
+# ptarmiganの転送関係テストのみ実施
 pytest -v test.py -k 'test_forwarded_payment and ptarmigan'
 ```
 
