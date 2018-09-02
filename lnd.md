@@ -73,7 +73,7 @@ server=1
 txindex=1
 testnet=1
 #regtest=1
-rpcport=18443
+#rpcport=18443
 zmqpubrawblock=tcp://127.0.0.1:29000
 zmqpubrawtx=tcp://127.0.0.1:29000
 ```
