@@ -74,8 +74,8 @@ txindex=1
 testnet=1
 #regtest=1
 #rpcport=18443
-zmqpubrawblock=tcp://127.0.0.1:29000
-zmqpubrawtx=tcp://127.0.0.1:29000
+zmqpubrawblock=tcp://127.0.0.1:28332
+zmqpubrawtx=tcp://127.0.0.1:28333
 ```
 
 ### 私が使っている設定(btcd版)
