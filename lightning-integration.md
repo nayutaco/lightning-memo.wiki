@@ -41,3 +41,18 @@ pytest -v test.py -k 'test_forwarded_payment and ptarmigan'
 * `bitcoind`が既に起動している
 * 何かのスクリプトが起動している
 * ディスクに空きがない
+
+##
+
+### `$ pytest -v test.py -k 'test_gossip[lightning_ptarmigan]'`
+
+```
++-----+                             +-----+
+|node1|                             |node2|
++--+--+                             +--+--+
+   |                                   |
+   |                                   |
++--+--+     +-----+     +-----+     +--+--+     +-----+
+|node3+-----+node4+-----+node5+-----+node6+-----+node7|
++-----+     +-----+     +-----+     +-----+     +-----+
+```
