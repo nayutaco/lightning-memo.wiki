@@ -47,12 +47,17 @@ pytest -v test.py -k 'test_forwarded_payment and ptarmigan'
 ### `$ pytest -v test.py -k 'test_gossip[lightning_ptarmigan]'`
 
 ```
+first=lightningd
+second=ptarmigan
+
 +-----+                             +-----+
-|node1|                             |node2|
+|node1| (first)                     |node2| (second)
 +--+--+                             +--+--+
    |                                   |
    |                                   |
 +--+--+     +-----+     +-----+     +--+--+     +-----+
 |node3+-----+node4+-----+node5+-----+node6+-----+node7|
 +-----+     +-----+     +-----+     +-----+     +-----+
+
+node3～7 create channels and connect node1 and node2.
 ```
