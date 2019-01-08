@@ -29,7 +29,7 @@ pip install -r requirements.txt
 * 全部
 
 ```bash
-pytest -v test.py -s
+py.test -v test.py
 ```
 
 * 一部
