@@ -17,9 +17,11 @@ pip install -r requirements.txt
 
 ## usage
 
+* ビルド済みの実行ファイルを`bin/`にコピーしてもうまくいかないので、makeでビルドさせる方がよいだろう。
 * `make clients`で全部ビルド
   * だけどgoのパッケージとか入れとかないといけない。
   * GOPATHの設定とかも
+  * mavenは3.5.4以上だが、ubuntuの`apt`だと3.5.2しかインストールされなかったので手動でインストールした(2019/01/08)
   * eclairのguiのモジュールのビルドがエラーになるけど気にしない。
 
 ## execute
