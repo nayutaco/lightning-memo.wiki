@@ -3,6 +3,18 @@
 * [lightning-integration](https://github.com/cdecker/lightning-integration)
 * [lightning-integration@gondo](https://github.com/nayuta-gondo/lightning-integration)
 
+## build
+
+* libsecp256k1のビルドに失敗していたが、[こちら](https://github.com/JoinMarket-Org/joinmarket/wiki/Installing-the-libsecp256k1-binding)を参考にしてapt installを追加したら成功した。
+
+```bash
+sudo apt install bitcoind python3 python3-pip
+sudo apt install build-essential automake pkg-config libtool libffi-dev libgmp-dev python-dev libsecp256k1-dev
+python3 -m venv penv
+source penv/bin/activate
+pip install -r requirements.txt
+```
+
 ## usage
 
 * `make clients`で全部ビルド
