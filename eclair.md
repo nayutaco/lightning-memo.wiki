@@ -189,6 +189,10 @@ $ bitcoin-cli sendtoaddress yyyyyyyyyyyyy ZZZZZZZZZZZZZ(zzzzzzzzzzzzzからfee�
 
 ```bash
 ./eclair-cli connect <node_id> <host> <port>
+
+  OR
+
+./eclair-cli connect <node_id>@<host>:<port>
 ```
 
 ### チャネル開設
