@@ -1,7 +1,6 @@
 ## URL
 
 * [lightning-integration](https://github.com/cdecker/lightning-integration)
-* [lightning-integration@gondo](https://github.com/nayuta-gondo/lightning-integration)
 
 ## build
 
