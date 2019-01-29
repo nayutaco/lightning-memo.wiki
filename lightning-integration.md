@@ -25,6 +25,14 @@ pip install -r requirements.txt
 
 ## execute
 
+* clientを最新にして、makeしなおして、テストを全部実行
+
+```bash
+make clean
+make update
+make test
+```
+
 * 全部
 
 ```bash
