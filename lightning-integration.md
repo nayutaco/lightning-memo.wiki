@@ -16,12 +16,32 @@ pip install -r requirements.txt
 
 ## usage
 
-* ビルド済みの実行ファイルを`bin/`にコピーしてもうまくいかないので、makeでビルドさせる方がよいだろう。
 * `make clients`で全部ビルド
   * だけどgoのパッケージとか入れとかないといけない。
   * GOPATHの設定とかも
   * mavenは3.5.4以上だが、ubuntuの`apt`だと3.5.2しかインストールされなかったので手動でインストールした(2019/01/08)
   * eclairのguiのモジュールのビルドがエラーになるけど気にしない。
+
+```bash
+# (2019/01/29)
+
+#c-lightning
+sudo apt-get install -y autoconf automake build-essential git libtool libgmp-dev libsqlite3-dev python python3 net-tools zlib1g-dev
+
+#eclair
+wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz
+tar xzvf apache-maven-3.6.0-bin.tar.gz
+sudo mv apache-maven-3.6.0 /usr/local/apache-maven
+rm apache-maven-3.6.0-bin.tar.gz
+
+#lnd
+sudo snap install --classic go
+
+#environment
+export PATH=$PATH:/usr/local/apache-maven/bin
+export GOPATH=~/gocode
+export PATH=$PATH:$GOPATH/bin
+```
 
 ## execute
 
