@@ -1,6 +1,7 @@
 # Table of Contents
 
   * [site](#site)
+  * [build]
   * [install/update](#installupdate)
   * [設定](#設定)
     * [~/.bitcoin/bitcoind](#bitcoinbitcoind)
@@ -19,6 +20,30 @@
 # site
 
 * [ACINQ/eclair](https://github.com/ACINQ/eclair)
+
+# build
+
+* mavenのバージョンは3.5.4以上
+  * aptではインストールできなかったので、ダウンロードした
+
+```bash
+#maven >= 3.5.4
+wget http://ftp.tsukuba.wide.ad.jp/software/apache/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz
+tar zxf apache-maven-3.6.0-bin.tar.gz
+sudo mv apache-maven-3.6.0 /usr/local/
+export PATH=/usr/local/apache-maven-3.6.0/bin:$PATH
+``
+
+* integration-testのMakefileを参考にした
+  * ビルドできた場合、`eclair-node/target/`の中にjarファイルができている
+    * 4つjarファイルがあるが、一番サイズが大きいやつ
+
+```
+#eclair
+git clone https://github.com/ACINQ/eclair.git
+cd eclair
+mvn package -Dmaven.test.skip=true
+```
 
 # install/update
 
