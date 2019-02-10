@@ -32,7 +32,7 @@ wget http://ftp.tsukuba.wide.ad.jp/software/apache/maven/maven-3/3.6.0/binaries/
 tar zxf apache-maven-3.6.0-bin.tar.gz
 sudo mv apache-maven-3.6.0 /usr/local/
 export PATH=/usr/local/apache-maven-3.6.0/bin:$PATH
-``
+```
 
 * integration-testのMakefileを参考にした
   * ビルドできた場合、`eclair-node/target/`の中にjarファイルができている
