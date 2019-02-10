@@ -1,7 +1,7 @@
 # Table of Contents
 
   * [site](#site)
-  * [build]
+  * [build](#build)
   * [install/update](#installupdate)
   * [設定](#設定)
     * [~/.bitcoin/bitcoind](#bitcoinbitcoind)
