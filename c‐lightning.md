@@ -185,7 +185,13 @@ rpcpassword=bitcoinpassword
 ### チャネル閉鎖
 
 ```
+# mutual close
 ./cli/lightning-cli close <peer node_id>
+```
+
+```
+# unilateral close
+./cli/lightning-cli close <peer node_id> true
 ```
 
 # lightning-cli help
