@@ -1,7 +1,3 @@
 # memo
 
-- [[c‐lightning]]
-- [[eclair]]
-- [[lnd]]
-- [[ptarmigan]]
-- [[lightning integration]]
+move to [GitHub Code Page](https://github.com/nayutaco/lightning-memo)
