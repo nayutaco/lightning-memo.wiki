@@ -14,6 +14,12 @@ source penv/bin/activate
 pip install -r requirements.txt
 ```
 
+* pkg-config、secp256k1のビルドに失敗したためインストール。（2019/4/10追記）
+```bash
+sudo apt install pkg-config
+pip3 install secp256k1
+```
+
 ## usage
 
 * `make clients`で全部ビルド
@@ -26,7 +32,7 @@ pip install -r requirements.txt
 # (2019/01/29)
 
 #c-lightning
-sudo apt-get install -y autoconf automake build-essential git libtool libgmp-dev libsqlite3-dev python python3 net-tools zlib1g-dev
+sudo apt-get install -y autoconf automake build-essential git libtool libgmp-dev libsqlite3-dev python python3 net-tools zlib1g-dev clang
 
 #eclair
 wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz
@@ -75,7 +81,7 @@ pytest -v test.py -k 'test_forwarded_payment and ptarmigan'
 ## result
 
 * ログやDBは /tmp/lightning-???? 下に保存される
-* 最後に失敗したテストは `<PYTEST DIR>/.cache/v/cache/lastfailed` に名前が残っている
+* 最後に失敗したテストは `<PYTEST DIR>/.pytest_cache/v/cache/lastfailed` に名前が残っている
 
 ## trouble
 
