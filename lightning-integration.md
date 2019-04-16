@@ -1,1 +1,0 @@
-[lightning-integration memo](https://github.com/nayutaco/lightning-memo/blob/master/lightning-integration.md)
